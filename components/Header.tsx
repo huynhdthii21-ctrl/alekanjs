@@ -33,9 +33,9 @@ export function Header() {
 
                     <nav className="hidden md:flex space-x-8">
                         {['Услуги', 'Оборудование', 'Контакты'].map((item) => (
-                            <a key={item} href={`#${item.toLowerCase()}`} className="text-industrial-dark hover:text-primary transition-colors font-medium">
+                            <Link key={item} href={`#${item.toLowerCase()}`} className="text-industrial-dark hover:text-primary transition-colors font-medium">
                                 {item}
-                            </a>
+                            </Link>
                         ))}
                     </nav>
 
@@ -43,6 +43,8 @@ export function Header() {
                         <button
                             onClick={() => setIsOpen(!isOpen)}
                             className="text-industrial-dark hover:text-primary p-2"
+                            aria-label="Toggle menu"
+                            aria-expanded={isOpen}
                         >
                             {isOpen ? <X size={24} /> : <Menu size={24} />}
                         </button>
@@ -54,14 +56,14 @@ export function Header() {
                 <div className="md:hidden bg-white border-t border-industrial-gray">
                     <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
                         {['Услуги', 'Оборудование', 'Контакты'].map((item) => (
-                            <a
+                            <Link
                                 key={item}
                                 href={`#${item.toLowerCase()}`}
                                 className="block px-3 py-2 text-base font-medium text-industrial-dark hover:text-primary hover:bg-industrial-gray/50 rounded-md"
                                 onClick={() => setIsOpen(false)}
                             >
                                 {item}
-                            </a>
+                            </Link>
                         ))}
                     </div>
                 </div>
